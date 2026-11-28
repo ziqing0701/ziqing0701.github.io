@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Su Chen's Homepage</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #f5f5f5;
+      --bg-card: #ffffff;
+      --text-main: #222222;
+      --text-body: #2c2c2c;
+      --text-muted: #555555;
+      --border-rule: #cccccc;
+      --accent-blue: #1a4fd6;
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.08);
+      --shadow-nav: 0 1px 6px rgba(0, 0, 0, 0.06);
+      --font-serif: "Times New Roman", Times, Georgia, "Noto Serif", serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-serif);
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.72;
+      font-size: 16px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      background-color: var(--bg-card);
+      box-shadow: var(--shadow-nav);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+    }
+
+    .topbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 16px 40px;
+    }
+
+    .site-brand {
+      font-size: 20px;
+      font-weight: 700;
+      color: #333333;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+      padding: 0;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 30px;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: #666666;
+      cursor: pointer;
+      padding: 2px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-btn:hover {
+      color: #111111;
+    }
+
+    .nav-btn.active {
+      color: #111111;
+      border-bottom-color: #333333;
+    }
+
+    /* Main Container */
+    .page-wrapper {
+      max-width: 1100px;
+      width: 100%;
+      margin: 28px auto 48px;
+      padding: 0 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 28px;
+      flex: 1;
+    }
+
+    /* Left Profile Sidebar Card */
+    .sidebar-card {
+      width: 242px;
+      flex-shrink: 0;
+      background-color: var(--bg-card);
+      box-shadow: var(--shadow-card);
+      padding: 28px 22px 26px;
+      border-radius: 2px;
+    }
+
+    .avatar-wrap {
+      width: 144px;
+      height: 144px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid #e6e6e6;
+      background-color: #f0f0f0;
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+    }
+
+    .profile-name {
+      text-align: center;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .profile-role {
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      margin-bottom: 20px;
+      line-height: 1.45;
+    }
+
+    .profile-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14.5px;
+    }
+
+    .profile-links li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text-body);
+    }
+
+    .profile-links svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      fill: #1f1f1f;
+    }
+
+    .profile-links a,
+    .sidebar-action-btn {
+      color: var(--text-body);
+      text-decoration: none;
+      background: none;
+      border: none;
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      transition: color 0.15s ease;
+    }
+
+    .profile-links a:hover,
+    .sidebar-action-btn:hover {
+      color: var(--accent-blue);
+      text-decoration: underline;
+    }
+
+    .cv-item {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #eeeeee;
+    }
+
+    .cv-item svg {
+      fill: var(--accent-blue);
+    }
+
+    .cv-link-btn {
+      color: var(--accent-blue) !important;
+      font-weight: 700;
+      text-decoration: underline !important;
+      font-size: 15px !important;
+    }
+
+    /* Right Main Content Card */
+    .main-card {
+      flex: 1;
+      min-width: 0;
+      background-color: var(--bg-card);
+      box-shadow: var(--shadow-card);
+      padding: 36px 44px 42px;
+      border-radius: 2px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .section-title {
+      font-size: 29px;
+      font-weight: 700;
+      color: #000000;
+      line-height: 1.25;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-rule);
+      margin-bottom: 22px;
+    }
+
+    .subsection-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #111111;
+      margin-top: 28px;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .bio-text p {
+      font-size: 16.5px;
+      line-height: 1.78;
+      color: #222222;
+      margin-bottom: 16px;
+      text-align: justify;
+    }
+
+    /* Education & Experience List */
+    .timeline-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .timeline-list li {
+      display: flex;
+      gap: 16px;
+      font-size: 15.5px;
+      line-height: 1.6;
+    }
+
+    .timeline-date {
+      width: 118px;
+      flex-shrink: 0;
+      font-weight: 700;
+      color: #333333;
+    }
+
+    /* Research Cards */
+    .research-item {
+      margin-bottom: 20px;
+    }
+
+    .research-item h3 {
+      font-size: 17.5px;
+      font-weight: 700;
+      color: #111111;
+      margin-bottom: 6px;
+    }
+
+    .research-item p {
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: #2c2c2c;
+      text-align: justify;
+    }
+
+    .project-list {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+
+    /* Publications */
+    .pub-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      padding: 4px 12px;
+      border: 1px solid #cccccc;
+      background-color: #fafafa;
+      color: #333333;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: #666666;
+      color: #000000;
+    }
+
+    .filter-btn.active {
+      background-color: #222222;
+      color: #ffffff;
+      border-color: #222222;
+    }
+
+    .pub-count {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .pub-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pub-entry {
+      padding-bottom: 14px;
+      border-bottom: 1px solid #efefef;
+      font-size: 15.5px;
+      line-height: 1.68;
+    }
+
+    .pub-entry:last-child {
+      border-bottom: none;
+    }
+
+    .pub-title {
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .pub-venue {
+      font-style: italic;
+    }
+
+    .pub-tag {
+      display: inline-block;
+      font-size: 12px;
+      padding: 1px 7px;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      color: #334155;
+      border-radius: 2px;
+      margin-left: 6px;
+      vertical-align: middle;
+      font-style: normal;
+    }
+
+    .pub-links {
+      margin-top: 5px;
+      font-size: 14px;
+    }
+
+    .pub-links a {
+      color: var(--accent-blue);
+      text-decoration: none;
+      margin-right: 12px;
+    }
+
+    .pub-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Services */
+    .service-list {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 15.5px;
+      line-height: 1.7;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: #222222;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 3px;
+      font-size: 14px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* CV Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: #ffffff;
+      max-width: 720px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 32px 36px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      border-radius: 3px;
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-rule);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+
+    .modal-header h2 {
+      font-size: 22px;
+      color: #111111;
+    }
+
+    .modal-close {
+      background: none;
+      border: 1px solid #cccccc;
+      font-family: var(--font-serif);
+      font-size: 14px;
+      padding: 4px 12px;
+      cursor: pointer;
+      color: #333333;
+      border-radius: 2px;
+    }
+
+    .modal-close:hover {
+      background-color: #f0f0f0;
+    }
+
+    .cv-section-head {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin-top: 16px;
+      margin-bottom: 6px;
+      color: #111111;
+    }
+
+    .cv-list {
+      padding-left: 18px;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 13.5px;
+      color: #777777;
+      padding: 14px 20px 26px;
+    }
+
+    @media (max-width: 780px) {
+      .topbar-inner {
+        padding: 14px 18px;
+        gap: 10px 20px;
+      }
+
+      .page-wrapper {
+        flex-direction: column;
+        margin-top: 18px;
+        padding: 0 14px;
+        gap: 18px;
+      }
+
+      .sidebar-card {
+        width: 100%;
+        padding: 24px 20px;
+      }
+
+      .profile-links {
+        max-width: 240px;
+        margin: 0 auto;
+      }
+
+      .main-card {
+        width: 100%;
+        padding: 24px 20px 30px;
+      }
+
+      .timeline-list li {
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .timeline-date {
+        width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="site-brand" id="brand-home-btn">Su Chen's Homepage</button>
+      <nav class="site-nav" aria-label="Main navigation">
+        <button type="button" class="nav-btn active" data-tab="home">Home</button>
+        <button type="button" class="nav-btn" data-tab="research">Research</button>
+        <button type="button" class="nav-btn" data-tab="publications">Publications</button>
+        <button type="button" class="nav-btn" data-tab="services">Services</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Two-Column Content -->
+  <div class="page-wrapper">
+    <!-- Left Sidebar Card -->
+    <aside class="sidebar-card">
+      <div class="avatar-wrap">
+        <img class="avatar-img" src="assets/avatar.jpg" alt="Portrait of Su Chen" />
+      </div>
+      <div class="profile-name">Su Chen</div>
+      <div class="profile-role">Ph.D. in Physical Electronics.</div>
+
+      <ul class="profile-links">
+        <li>
+          <!-- Graduation Cap Icon -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 13.45L4.82 12.5 4 12.95V17c0 2.21 3.58 4 8 4s8-1.79 8-4v-4.05l-.82-.45L12 16.45z"/></svg>
+          <a href="https://scholar.google.com/citations?user=mSZrbtAAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        </li>
+        <li>
+          <!-- ORCID Icon -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM8.37 16.5H6.88V9.46h1.49v7.04zm-.75-8.04c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9zm5.98 8.04h-3.13V9.46h3.07c2.38 0 3.74 1.37 3.74 3.52 0 2.18-1.39 3.52-3.68 3.52zm-.14-5.77h-1.5v4.5h1.46c1.56 0 2.34-.82 2.34-2.25 0-1.42-.77-2.25-2.3-2.25z"/></svg>
+          <a href="https://orcid.org/0000-0003-3235-6768" target="_blank" rel="noopener noreferrer">ORCID</a>
+        </li>
+        <li>
+          <!-- GitHub Icon -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          <a href="https://github.com/ziqing0701" target="_blank" rel="noopener noreferrer" id="github-profile-link">GitHub</a>
+        </li>
+        <li>
+          <!-- Envelope Icon -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <button type="button" class="sidebar-action-btn" id="copy-email-btn" title="Copy email address">Email (126036@zust.edu.cn)</button>
+        </li>
+        <li>
+          <!-- Map Pin Icon -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+          <span>Hangzhou, China</span>
+        </li>
+        <li class="cv-item">
+          <!-- PDF Icon -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm1 7V3.5L19.5 9H15zM8 14h8v1.5H8V14zm0 3h5v1.5H8V17zm0-6h8v1.5H8V11z"/></svg>
+          <a class="cv-link-btn" href="assets/CV_Su_Chen.pdf" target="_blank" rel="noopener noreferrer">My Detailed CV.</a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Right Main Card -->
+    <main class="main-card">
+      <!-- HOME / BIOGRAPHY -->
+      <section id="tab-home" class="tab-panel active">
+        <h1 class="section-title">Biography</h1>
+        <div class="bio-text">
+          <p>
+            Su Chen received the B.E. degree in Optoelectronic Information Science and Engineering from Wuhan University, Wuhan, China, in 2017, and the Ph.D. degree in Physical Electronics from the University of Chinese Academy of Sciences (Shanghai Institute of Technical Physics, CAS), in 2024. From 2017 to 2019, he worked as an Optoelectronic Engineer at the Shanghai Institute of Technical Physics, Chinese Academy of Sciences. From 2024 to 2026, he was a Postdoctoral Fellow with the School of Physics and Optoelectronic Engineering, Hangzhou Institute for Advanced Study, University of Chinese Academy of Sciences. He is currently with Zhejiang University of Science &amp; Technology, Hangzhou, China.
+          </p>
+          <p>
+            His current research interests include marine LiDAR radiative transfer modeling (semi-analytical Monte Carlo methods), full-polarization and inelastic scattering active remote sensing, optoelectronic instrument engineering, and global oceanic methane flux estimation.
+          </p>
+        </div>
+
+        <h2 class="subsection-title">Education &amp; Academic Appointments</h2>
+        <ul class="timeline-list">
+          <li>
+            <span class="timeline-date">2026 – Present</span>
+            <span>Zhejiang University of Science &amp; Technology, Hangzhou, China.</span>
+          </li>
+          <li>
+            <span class="timeline-date">2024 – 2026</span>
+            <span>Postdoctoral Fellow, School of Physics and Optoelectronic Engineering, Hangzhou Institute for Advanced Study, University of Chinese Academy of Sciences.</span>
+          </li>
+          <li>
+            <span class="timeline-date">2019 – 2024</span>
+            <span>Ph.D. in Physical Electronics, University of Chinese Academy of Sciences (Shanghai Institute of Technical Physics, CAS).</span>
+          </li>
+          <li>
+            <span class="timeline-date">2017 – 2019</span>
+            <span>Optoelectronic Engineer, Shanghai Institute of Technical Physics, Chinese Academy of Sciences.</span>
+          </li>
+          <li>
+            <span class="timeline-date">2013 – 2017</span>
+            <span>B.E. in Optoelectronic Information Science and Engineering, Wuhan University, Wuhan, China.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- RESEARCH -->
+      <section id="tab-research" class="tab-panel">
+        <h1 class="section-title">Research</h1>
+
+        <div class="research-item">
+          <h3>1. Ocean LiDAR Radiative Transfer Modeling (SAMC)</h3>
+          <p>
+            Development of semi-analytical Monte Carlo (SAMC) radiative transfer models for oceanic active remote sensing, unifying elastic Mie/Rayleigh scattering, inelastic scattering (chlorophyll fluorescence, Raman, and Brillouin scattering), and full-polarization Stokes-vector propagation in stratified marine environments. The SAMC framework achieves 2–3 orders of magnitude computational speedup over standard Monte Carlo methods and supports next-generation multimodal LiDAR instrument design.
+          </p>
+        </div>
+
+        <div class="research-item">
+          <h3>2. Optoelectronic Instrument &amp; Spaceborne Payload Engineering</h3>
+          <p>
+            End-to-end optical and embedded system engineering for spaceborne remote sensing instruments, including optical design, alignment, MTF calibration, and heterogeneous FPGA + multi-core DSP (TI TMS320C6678) real-time image processing for visible binocular cameras and hyperspectral infrared grating spectrometers.
+          </p>
+        </div>
+
+        <div class="research-item">
+          <h3>3. Marine Carbon Cycle &amp; Global Oceanic Methane Fluxes</h3>
+          <p>
+            Multi-source remote sensing fusion and machine learning modeling to reconstruct multi-decadal global oceanic surface methane concentrations and air-sea flux variations, supporting marine carbon-cycle assessment and climate feedback studies.
+          </p>
+        </div>
+
+        <h2 class="subsection-title">Selected Research Projects</h2>
+        <ol class="project-list">
+          <li>
+            <strong>Zhejiang Provincial "Lingyan" R&amp;D Program (Grant No. 2025C02029)</strong>: Cross-Medium Quantum-Enhanced Detection Technology, 2025 – Present (Participating Unit Lead).
+          </li>
+          <li>
+            <strong>National Key R&amp;D Program of China (Grant No. 2022YFB3901703)</strong>: Spaceborne Ocean LiDAR Marine Application Algorithms, 2022 – Present (Participant).
+          </li>
+          <li>
+            <strong>Donghai Laboratory Pre-Research Project (Grant No. DH-2022ZY003)</strong>: LiDAR Remote Sensing Technology for Blue Carbon Assessment, 2022 – Present (Participant).
+          </li>
+          <li>
+            <strong>National Key R&amp;D Program of China (Grant No. 2022YFB3904803)</strong>: Ultra-Wide Swath Pollution-Carbon Collaborative Monitor (Infrared Channel), 2022 – 2024 (Participant).
+          </li>
+        </ol>
+      </section>
+
+      <!-- PUBLICATIONS -->
+      <section id="tab-publications" class="tab-panel">
+        <h1 class="section-title">Publications</h1>
+
+        <div class="pub-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter publications by journal">
+            <button type="button" class="filter-btn active" data-filter="all">All (4)</button>
+            <button type="button" class="filter-btn" data-filter="tgrs">IEEE TGRS (2)</button>
+            <button type="button" class="filter-btn" data-filter="rs">Remote Sensing (2)</button>
+          </div>
+          <span class="pub-count" id="pub-count-label">Showing 4 journal articles</span>
+        </div>
+
+        <ol class="pub-list" id="pub-list">
+          <li class="pub-entry" data-journal="tgrs">
+            <strong>Su Chen</strong>, Peng Chen, Wei Kong, Rong Shu, and Delu Pan,
+            <span class="pub-title">"SAMC: A Novel Semi-Analytical Method for Simulating Full-Polarization LiDAR Signals in Marine Environments,"</span>
+            <span class="pub-venue">IEEE Transactions on Geoscience and Remote Sensing</span>, vol. 63, pp. 1–16, 2025, Art no. 4206716.
+            <span class="pub-tag">CAS Q1 TOP</span>
+            <div class="pub-links">
+              <a href="https://doi.org/10.1109/TGRS.2025.3570268" target="_blank" rel="noopener noreferrer">[DOI: 10.1109/TGRS.2025.3570268]</a>
+            </div>
+          </li>
+          <li class="pub-entry" data-journal="tgrs">
+            <strong>Su Chen</strong>, Peng Chen, Wei Kong, Rong Shu, and Delu Pan,
+            <span class="pub-title">"A Semianalytical Method for Ocean LiDAR Radiative Transfer Considering Inelastic and Polarized Scattering,"</span>
+            <span class="pub-venue">IEEE Transactions on Geoscience and Remote Sensing</span>, vol. 63, pp. 1–16, 2025, Art no. 5700116.
+            <span class="pub-tag">CAS Q1 TOP</span>
+            <div class="pub-links">
+              <a href="https://doi.org/10.1109/TGRS.2024.3515132" target="_blank" rel="noopener noreferrer">[DOI: 10.1109/TGRS.2024.3515132]</a>
+            </div>
+          </li>
+          <li class="pub-entry" data-journal="rs">
+            <strong>Su Chen</strong>, Peng Chen, Lei Ding, and Delu Pan,
+            <span class="pub-title">"A New Semi-Analytical MC Model for Oceanic LIDAR Inelastic Signals,"</span>
+            <span class="pub-venue">Remote Sensing</span>, vol. 15, no. 3, 684, 2023.
+            <span class="pub-tag">CAS Q2</span>
+            <div class="pub-links">
+              <a href="https://www.mdpi.com/2072-4292/15/3/684" target="_blank" rel="noopener noreferrer">[Full Text / MDPI]</a>
+              <a href="https://doi.org/10.3390/rs15030684" target="_blank" rel="noopener noreferrer">[DOI: 10.3390/rs15030684]</a>
+            </div>
+          </li>
+          <li class="pub-entry" data-journal="rs">
+            <strong>Su Chen</strong>, Peng Chen, Lei Ding, and Delu Pan,
+            <span class="pub-title">"Assessments of the Above-Ocean Atmospheric CO2 Detection Capability of the GAS Instrument Onboard the Next-Generation FengYun-3H Satellite,"</span>
+            <span class="pub-venue">Remote Sensing</span>, vol. 14, no. 23, 6032, 2022.
+            <span class="pub-tag">CAS Q2</span>
+            <div class="pub-links">
+              <a href="https://doi.org/10.3390/rs14236032" target="_blank" rel="noopener noreferrer">[DOI: 10.3390/rs14236032]</a>
+            </div>
+          </li>
+        </ol>
+
+        <p style="margin-top: 18px; font-size: 14.5px; color: #555555;">
+          For the latest citation metrics and full publication list, please visit
+          <a href="https://scholar.google.com/citations?user=mSZrbtAAAAAJ" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue);">Google Scholar</a>.
+        </p>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="tab-services" class="tab-panel">
+        <h1 class="section-title">Services</h1>
+        <ul class="service-list">
+          <li>
+            <strong>Graduate Academic Coordination</strong>: Coordinated graduate thesis proposal reviews (13 students) and served as Defense Secretary for M.S. thesis defenses at the School of Physics and Optoelectronic Engineering, Hangzhou Institute for Advanced Study, UCAS (2024–2025).
+          </li>
+          <li>
+            <strong>Experimental Campaign &amp; Laboratory Management</strong>: Coordinated thermal-vacuum calibration and spectral testing campaigns for spaceborne optical instruments (including Tianwen-2 visible-infrared imaging spectrometer calibration and Raman spectrometer environmental testing), and co-authored standardized operating procedures (SOPs) for the extraterrestrial environment simulation facility.
+          </li>
+          <li>
+            <strong>Student Mentoring</strong>: Guided graduate students in optical system operation, spectral data processing pipelines, and machine learning modeling.
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    &copy; 2026 Su Chen &middot; Hosted on GitHub Pages
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- CV Preview Modal -->
+  <div id="cv-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="cv-modal-title">Curriculum Vitae — Su Chen</h2>
+        <button type="button" class="modal-close" id="close-cv-btn">Close</button>
+      </div>
+      <p style="font-size: 14.5px; color: #444444; margin-bottom: 10px;">
+        <strong>Affiliation:</strong> Zhejiang University of Science &amp; Technology (Hangzhou, China)<br />
+        <strong>Email:</strong> 126036@zust.edu.cn &nbsp;|&nbsp; <strong>Google Scholar:</strong>
+        <a href="https://scholar.google.com/citations?user=mSZrbtAAAAAJ" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue);">Profile</a> &nbsp;|&nbsp; <strong>ORCID:</strong>
+        <a href="https://orcid.org/0000-0003-3235-6768" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue);">0000-0003-3235-6768</a>
+      </p>
+
+      <div class="cv-section-head">Education</div>
+      <ul class="cv-list">
+        <li>2019.09 – 2024.06: Ph.D. in Physical Electronics, University of Chinese Academy of Sciences (Shanghai Institute of Technical Physics, CAS)</li>
+        <li>2013.09 – 2017.06: B.E. in Optoelectronic Information Science and Engineering, Wuhan University</li>
+      </ul>
+
+      <div class="cv-section-head">Work &amp; Postdoctoral Experience</div>
+      <ul class="cv-list">
+        <li>2026 – Present: Zhejiang University of Science &amp; Technology</li>
+        <li>2024.07 – 2026.06: Postdoctoral Fellow, School of Physics and Optoelectronic Engineering, Hangzhou Institute for Advanced Study, UCAS</li>
+        <li>2017.07 – 2019.08: Optoelectronic Engineer, Shanghai Institute of Technical Physics, CAS</li>
+      </ul>
+
+      <div class="cv-section-head">Representative First-Author Publications</div>
+      <ul class="cv-list">
+        <li><strong>S. Chen</strong> et al., "SAMC: A Novel Semi-Analytical Method for Simulating Full-Polarization LiDAR Signals in Marine Environments," <em>IEEE TGRS</em>, vol. 63, 4206716, 2025.</li>
+        <li><strong>S. Chen</strong> et al., "A Semianalytical Method for Ocean LiDAR Radiative Transfer Considering Inelastic and Polarized Scattering," <em>IEEE TGRS</em>, vol. 63, 5700116, 2025.</li>
+        <li><strong>S. Chen</strong> et al., "A New Semi-Analytical MC Model for Oceanic LIDAR Inelastic Signals," <em>Remote Sensing</em>, 15(3): 684, 2023.</li>
+        <li><strong>S. Chen</strong> et al., "Assessments of the Above-Ocean Atmospheric CO2 Detection Capability of the GAS Instrument Onboard the Next-Generation FengYun-3H Satellite," <em>Remote Sensing</em>, 14(23): 6032, 2022.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const navButtons = document.querySelectorAll('.nav-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      const brandBtn = document.getElementById('brand-home-btn');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const pubEntries = document.querySelectorAll('.pub-entry');
+      const pubCountLabel = document.getElementById('pub-count-label');
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const toastEl = document.getElementById('toast');
+      const openCvBtn = document.getElementById('open-cv-btn');
+      const closeCvBtn = document.getElementById('close-cv-btn');
+      const cvModal = document.getElementById('cv-modal');
+
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2600);
+      }
+
+      function switchTab(tabName, updateHash) {
+        const valid = ['home', 'research', 'publications', 'services'];
+        const target = valid.indexOf(tabName) !== -1 ? tabName : 'home';
+        navButtons.forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.tab === target);
+        });
+        tabPanels.forEach(function (panel) {
+          panel.classList.toggle('active', panel.id === 'tab-' + target);
+        });
+        if (updateHash) {
+          try {
+            history.replaceState(null, '', '#' + target);
+          } catch (e) {
+            // Ignore restricted history API in sandboxed previews
+          }
+        }
+      }
+
+      navButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.dataset.tab, true);
+        });
+      });
+
+      brandBtn.addEventListener('click', function () {
+        switchTab('home', true);
+      });
+
+      window.addEventListener('hashchange', function () {
+        const hash = window.location.hash.replace('#', '').toLowerCase();
+        if (hash) switchTab(hash, false);
+      });
+
+      const initialHash = window.location.hash.replace('#', '').toLowerCase();
+      if (initialHash) {
+        switchTab(initialHash, false);
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.dataset.filter;
+          filterButtons.forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          let visibleCount = 0;
+          pubEntries.forEach(function (entry) {
+            const match = filter === 'all' || entry.dataset.journal === filter;
+            entry.style.display = match ? '' : 'none';
+            if (match) visibleCount += 1;
+          });
+          pubCountLabel.textContent = 'Showing ' + visibleCount + ' journal ' + (visibleCount === 1 ? 'article' : 'articles');
+        });
+      });
+
+      copyEmailBtn.addEventListener('click', function () {
+        const email = '126036@zust.edu.cn';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(function () {
+            showToast('Copied email: ' + email);
+          }).catch(function () {
+            fallbackCopy(email);
+          });
+        } else {
+          fallbackCopy(email);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied email: ' + text);
+        } catch (e) {
+          showToast('Email: ' + text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      if (openCvBtn) openCvBtn.addEventListener('click', function () {
+        cvModal.classList.add('open');
+      });
+
+      closeCvBtn.addEventListener('click', function () {
+        cvModal.classList.remove('open');
+      });
+
+      cvModal.addEventListener('click', function (e) {
+        if (e.target === cvModal) {
+          cvModal.classList.remove('open');
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && cvModal.classList.contains('open')) {
+          cvModal.classList.remove('open');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
