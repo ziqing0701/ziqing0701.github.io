@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Su Chen's Homepage</title>
+  <title>Su Chen | Academic Homepage</title>
+  <meta name="description" content="Su Chen, lecturer at Zhejiang University of Science &amp; Technology. Research in ocean LiDAR, polarized radiative transfer, optical remote sensing and optoelectronic engineering." />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -523,6 +524,14 @@
       padding: 14px 20px 26px;
     }
 
+    .section-intro { margin-bottom: 22px; color: var(--text-muted); font-size: 16px; line-height: 1.7; }
+    .focus-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0 20px; }
+    .focus-tile { border: 1px solid #e2e6ed; border-left: 3px solid #405f91; padding: 14px 16px; background: #fafbfd; }
+    .focus-tile h3 { font-size: 16.5px; line-height: 1.4; margin-bottom: 7px; color: #263c60; }
+    .focus-tile p { font-size: 15px; line-height: 1.6; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 4px; }
+    @media (max-width: 520px) { .focus-grid { grid-template-columns: 1fr; } .site-nav { gap: 8px 15px; } .nav-btn { font-size: 16px; } .modal-box { padding: 20px; } }
+
     @media (max-width: 780px) {
       .topbar-inner {
         padding: 14px 18px;
@@ -568,9 +577,10 @@
     <div class="topbar-inner">
       <button type="button" class="site-brand" id="brand-home-btn">Su Chen's Homepage</button>
       <nav class="site-nav" aria-label="Main navigation">
-        <button type="button" class="nav-btn active" data-tab="home">Home</button>
+        <button type="button" class="nav-btn active" data-tab="home" aria-current="page">Home</button>
         <button type="button" class="nav-btn" data-tab="research">Research</button>
         <button type="button" class="nav-btn" data-tab="publications">Publications</button>
+        <button type="button" class="nav-btn" data-tab="teaching">Teaching</button>
         <button type="button" class="nav-btn" data-tab="services">Services</button>
       </nav>
     </div>
@@ -584,7 +594,7 @@
         <img class="avatar-img" src="assets/avatar.jpg" alt="Portrait of Su Chen" />
       </div>
       <div class="profile-name">Su Chen</div>
-      <div class="profile-role">Ph.D. in Physical Electronics.</div>
+      <div class="profile-role">Lecturer · Ph.D. in Physical Electronics<br />Zhejiang University of Science &amp; Technology</div>
 
       <ul class="profile-links">
         <li>
@@ -615,7 +625,11 @@
         <li class="cv-item">
           <!-- PDF Icon -->
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm1 7V3.5L19.5 9H15zM8 14h8v1.5H8V14zm0 3h5v1.5H8V17zm0-6h8v1.5H8V11z"/></svg>
-          <a class="cv-link-btn" href="assets/CV_Su_Chen.pdf" target="_blank" rel="noopener noreferrer">My Detailed CV.</a>
+          <a class="cv-link-btn" href="assets/CV_Su_Chen.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm0 2.5L19.5 10H14V4.5zM8 13h8v2H8zm0 4h8v2H8z"/></svg>
+          <button type="button" class="sidebar-action-btn" id="open-cv-btn">View short CV</button>
         </li>
       </ul>
     </aside>
@@ -627,18 +641,25 @@
         <h1 class="section-title">Biography</h1>
         <div class="bio-text">
           <p>
-            Su Chen received the B.E. degree in Optoelectronic Information Science and Engineering from Wuhan University, Wuhan, China, in 2017, and the Ph.D. degree in Physical Electronics from the University of Chinese Academy of Sciences (Shanghai Institute of Technical Physics, CAS), in 2024. From 2017 to 2019, he worked as an Optoelectronic Engineer at the Shanghai Institute of Technical Physics, Chinese Academy of Sciences. From 2024 to 2026, he was a Postdoctoral Fellow with the School of Physics and Optoelectronic Engineering, Hangzhou Institute for Advanced Study, University of Chinese Academy of Sciences. He is currently with Zhejiang University of Science &amp; Technology, Hangzhou, China.
+            Su Chen received the B.E. degree in Optoelectronic Information Science and Engineering from Wuhan University, Wuhan, China, in 2017, and the Ph.D. degree in Physical Electronics from the University of Chinese Academy of Sciences (Shanghai Institute of Technical Physics, CAS), in 2024. From 2017 to 2019, he worked as an Optoelectronic Engineer at the Shanghai Institute of Technical Physics, Chinese Academy of Sciences. From 2024 to 2026, he was a Postdoctoral Fellow with the School of Physics and Optoelectronic Engineering, Hangzhou Institute for Advanced Study, University of Chinese Academy of Sciences. Since July 2026, he has been a lecturer at Zhejiang University of Science &amp; Technology, Hangzhou, China, where he teaches undergraduate electrical and electronic engineering experiments.
           </p>
           <p>
-            His current research interests include marine LiDAR radiative transfer modeling (semi-analytical Monte Carlo methods), full-polarization and inelastic scattering active remote sensing, optoelectronic instrument engineering, and global oceanic methane flux estimation.
+            His research focuses on the physics and computational modeling of ocean LiDAR, with particular emphasis on semi-analytical Monte Carlo (SAMC) radiative transfer, full-polarization and inelastic scattering, and optical characterization of marine particles. He also studies active–passive remote sensing, ocean–atmosphere carbon exchange, and optoelectronic instrumentation. His teaching interests include experimental electronics, interactive simulations, and evidence-based engineering education.
           </p>
         </div>
 
+        <h2 class="subsection-title">Research at a Glance</h2>
+        <div class="focus-grid">
+          <div class="focus-tile"><h3>Ocean LiDAR &amp; Radiative Transfer</h3><p>Physics-based simulation of elastic, inelastic and polarized optical signals in water.</p></div>
+          <div class="focus-tile"><h3>Polarimetric Inverse Problems</h3><p>Particle morphology, optical properties and the identifiability of remote sensing measurements.</p></div>
+          <div class="focus-tile"><h3>Ocean Carbon &amp; Remote Sensing</h3><p>Satellite data fusion, methane fluxes and ocean–atmosphere interactions.</p></div>
+          <div class="focus-tile"><h3>Optoelectronics &amp; Engineering Education</h3><p>Optical systems, electronics experiments and computational tools for learning.</p></div>
+        </div>
         <h2 class="subsection-title">Education &amp; Academic Appointments</h2>
         <ul class="timeline-list">
           <li>
             <span class="timeline-date">2026 – Present</span>
-            <span>Zhejiang University of Science &amp; Technology, Hangzhou, China.</span>
+            <span>Lecturer, Zhejiang University of Science &amp; Technology, Hangzhou, China.</span>
           </li>
           <li>
             <span class="timeline-date">2024 – 2026</span>
@@ -663,28 +684,24 @@
       <section id="tab-research" class="tab-panel">
         <h1 class="section-title">Research</h1>
 
+        <p class="section-intro">My research combines optical physics, radiative transfer, numerical simulation and remote sensing data analysis. The following areas include established research and ongoing or exploratory directions.</p>
         <div class="research-item">
-          <h3>1. Ocean LiDAR Radiative Transfer Modeling (SAMC)</h3>
-          <p>
-            Development of semi-analytical Monte Carlo (SAMC) radiative transfer models for oceanic active remote sensing, unifying elastic Mie/Rayleigh scattering, inelastic scattering (chlorophyll fluorescence, Raman, and Brillouin scattering), and full-polarization Stokes-vector propagation in stratified marine environments. The SAMC framework achieves 2–3 orders of magnitude computational speedup over standard Monte Carlo methods and supports next-generation multimodal LiDAR instrument design.
-          </p>
+          <h3>1. Ocean LiDAR Radiative Transfer and Semi-Analytical Monte Carlo Methods</h3>
+          <p>Development of semi-analytical Monte Carlo (SAMC) methods for elastic Mie/Rayleigh scattering, inelastic chlorophyll fluorescence, Raman and Brillouin scattering, and Stokes-vector propagation. Current interests include multiple scattering, stratified and heterogeneous water bodies, receiver field of view, rough air–sea interfaces, and computationally efficient simulation of ocean LiDAR signals.</p>
         </div>
-
         <div class="research-item">
-          <h3>2. Optoelectronic Instrument &amp; Spaceborne Payload Engineering</h3>
-          <p>
-            End-to-end optical and embedded system engineering for spaceborne remote sensing instruments, including optical design, alignment, MTF calibration, and heterogeneous FPGA + multi-core DSP (TI TMS320C6678) real-time image processing for visible binocular cameras and hyperspectral infrared grating spectrometers.
-          </p>
+          <h3>2. Polarized Scattering and Marine Particle Characterization</h3>
+          <p>Investigation of how particle size, shape, and complex refractive index affect Mueller matrices, depolarization and circular polarization. Research interests include T-matrix and Mie scattering calculations, the sensitivity and identifiability of optical measurements, and strategies for reducing ambiguity in particle characterization.</p>
         </div>
-
         <div class="research-item">
-          <h3>3. Marine Carbon Cycle &amp; Global Oceanic Methane Fluxes</h3>
-          <p>
-            Multi-source remote sensing fusion and machine learning modeling to reconstruct multi-decadal global oceanic surface methane concentrations and air-sea flux variations, supporting marine carbon-cycle assessment and climate feedback studies.
-          </p>
+          <h3>3. Active–Passive Remote Sensing and Ocean–Atmosphere Carbon Exchange</h3>
+          <p>Integration of LiDAR, hyperspectral satellite observations, physical models and machine learning to study ocean optical properties, atmospheric greenhouse gases over oceans, and long-term variability in surface ocean methane concentrations and air–sea fluxes. Particular interests include observation geometry, model validation and uncertainty quantification.</p>
         </div>
-
-        <h2 class="subsection-title">Selected Research Projects</h2>
+        <div class="research-item">
+          <h3>4. Optical Instrumentation and Computational Optoelectronics</h3>
+          <p>Optical and embedded-system engineering for remote sensing instruments, including optical design, alignment, MTF calibration, and FPGA + multi-core DSP real-time image processing for visible binocular cameras and hyperspectral infrared grating spectrometers. Exploratory interests include advanced optical detection and physics-based inverse methods.</p>
+        </div>
+        <h2 class="subsection-title">Selected Research Project Experience</h2>
         <ol class="project-list">
           <li>
             <strong>Zhejiang Provincial "Lingyan" R&amp;D Program (Grant No. 2025C02029)</strong>: Cross-Medium Quantum-Enhanced Detection Technology, 2025 – Present (Participating Unit Lead).
@@ -704,6 +721,7 @@
       <!-- PUBLICATIONS -->
       <section id="tab-publications" class="tab-panel">
         <h1 class="section-title">Publications</h1>
+        <p class="section-intro">Selected peer-reviewed first-author journal articles, with links to the publisher and DOI.</p>
 
         <div class="pub-toolbar">
           <div class="filter-group" role="group" aria-label="Filter publications by journal">
@@ -719,7 +737,6 @@
             <strong>Su Chen</strong>, Peng Chen, Wei Kong, Rong Shu, and Delu Pan,
             <span class="pub-title">"SAMC: A Novel Semi-Analytical Method for Simulating Full-Polarization LiDAR Signals in Marine Environments,"</span>
             <span class="pub-venue">IEEE Transactions on Geoscience and Remote Sensing</span>, vol. 63, pp. 1–16, 2025, Art no. 4206716.
-            <span class="pub-tag">CAS Q1 TOP</span>
             <div class="pub-links">
               <a href="https://doi.org/10.1109/TGRS.2025.3570268" target="_blank" rel="noopener noreferrer">[DOI: 10.1109/TGRS.2025.3570268]</a>
             </div>
@@ -728,7 +745,6 @@
             <strong>Su Chen</strong>, Peng Chen, Wei Kong, Rong Shu, and Delu Pan,
             <span class="pub-title">"A Semianalytical Method for Ocean LiDAR Radiative Transfer Considering Inelastic and Polarized Scattering,"</span>
             <span class="pub-venue">IEEE Transactions on Geoscience and Remote Sensing</span>, vol. 63, pp. 1–16, 2025, Art no. 5700116.
-            <span class="pub-tag">CAS Q1 TOP</span>
             <div class="pub-links">
               <a href="https://doi.org/10.1109/TGRS.2024.3515132" target="_blank" rel="noopener noreferrer">[DOI: 10.1109/TGRS.2024.3515132]</a>
             </div>
@@ -737,7 +753,6 @@
             <strong>Su Chen</strong>, Peng Chen, Lei Ding, and Delu Pan,
             <span class="pub-title">"A New Semi-Analytical MC Model for Oceanic LIDAR Inelastic Signals,"</span>
             <span class="pub-venue">Remote Sensing</span>, vol. 15, no. 3, 684, 2023.
-            <span class="pub-tag">CAS Q2</span>
             <div class="pub-links">
               <a href="https://www.mdpi.com/2072-4292/15/3/684" target="_blank" rel="noopener noreferrer">[Full Text / MDPI]</a>
               <a href="https://doi.org/10.3390/rs15030684" target="_blank" rel="noopener noreferrer">[DOI: 10.3390/rs15030684]</a>
@@ -747,7 +762,6 @@
             <strong>Su Chen</strong>, Peng Chen, Lei Ding, and Delu Pan,
             <span class="pub-title">"Assessments of the Above-Ocean Atmospheric CO2 Detection Capability of the GAS Instrument Onboard the Next-Generation FengYun-3H Satellite,"</span>
             <span class="pub-venue">Remote Sensing</span>, vol. 14, no. 23, 6032, 2022.
-            <span class="pub-tag">CAS Q2</span>
             <div class="pub-links">
               <a href="https://doi.org/10.3390/rs14236032" target="_blank" rel="noopener noreferrer">[DOI: 10.3390/rs14236032]</a>
             </div>
@@ -760,9 +774,32 @@
         </p>
       </section>
 
+      <!-- TEACHING -->
+      <section id="tab-teaching" class="tab-panel">
+        <h1 class="section-title">Teaching</h1>
+        <p class="section-intro">I teach undergraduate electrical and electronic engineering experiments, emphasizing circuit fundamentals, measurement techniques, practical troubleshooting and experimental reasoning.</p>
+        <h2 class="subsection-title">Electrical and Electronic Engineering Experiments B</h2>
+        <div class="focus-grid">
+          <div class="focus-tile"><h3>Component I–V Characteristics</h3><p>Measurement of current–voltage relationships and interpretation of component behavior.</p></div>
+          <div class="focus-tile"><h3>RC Circuit Response</h3><p>Transient response, charging and discharging, and time-constant measurement.</p></div>
+          <div class="focus-tile"><h3>Three-Phase AC Circuits</h3><p>Phase and line quantities, star-connected loads and three-phase measurements.</p></div>
+          <div class="focus-tile"><h3>Analog Signal Measurements</h3><p>Oscilloscope and signal generator operation; amplitude, frequency and phase measurements.</p></div>
+          <div class="focus-tile"><h3>Operational Amplifier Circuits</h3><p>Design, assembly and verification of fundamental op-amp circuits.</p></div>
+          <div class="focus-tile"><h3>Combinational Logic Circuits</h3><p>Logic design, circuit implementation and functional verification.</p></div>
+        </div>
+        <h2 class="subsection-title">Teaching Development</h2>
+        <ul class="service-list">
+          <li>Interactive browser-based demonstrations and virtual laboratory tools for circuit analysis and instrumentation.</li>
+          <li>AI-assisted learning resources and structured experimental tasks that connect theory, measurement and error analysis.</li>
+          <li>Exploratory research on teamwork, task allocation and learning outcomes in undergraduate engineering laboratories.</li>
+        </ul>
+        <h2 class="subsection-title">Student Research Interests</h2>
+        <p>Potential undergraduate research topics include optical simulation, electronics, open scientific datasets, numerical modeling and reproducible data analysis.</p>
+      </section>
+
       <!-- SERVICES -->
       <section id="tab-services" class="tab-panel">
-        <h1 class="section-title">Services</h1>
+        <h1 class="section-title">Academic Services &amp; Mentoring</h1>
         <ul class="service-list">
           <li>
             <strong>Graduate Academic Coordination</strong>: Coordinated graduate thesis proposal reviews (13 students) and served as Defense Secretary for M.S. thesis defenses at the School of Physics and Optoelectronic Engineering, Hangzhou Institute for Advanced Study, UCAS (2024–2025).
@@ -771,7 +808,7 @@
             <strong>Experimental Campaign &amp; Laboratory Management</strong>: Coordinated thermal-vacuum calibration and spectral testing campaigns for spaceborne optical instruments (including Tianwen-2 visible-infrared imaging spectrometer calibration and Raman spectrometer environmental testing), and co-authored standardized operating procedures (SOPs) for the extraterrestrial environment simulation facility.
           </li>
           <li>
-            <strong>Student Mentoring</strong>: Guided graduate students in optical system operation, spectral data processing pipelines, and machine learning modeling.
+            <strong>Student Mentoring</strong>: Guided graduate students in optical system operation, spectral data processing pipelines, and machine learning modeling. Current mentoring interests also include undergraduate research training, computational experiments and reproducible scientific workflows.
           </li>
         </ul>
       </section>
@@ -779,7 +816,7 @@
   </div>
 
   <footer class="footer">
-    &copy; 2026 Su Chen &middot; Hosted on GitHub Pages
+    &copy; 2026 Su Chen &middot; Updated November 2026 &middot; Hosted on GitHub Pages
   </footer>
 
   <!-- Toast -->
@@ -807,7 +844,7 @@
 
       <div class="cv-section-head">Work &amp; Postdoctoral Experience</div>
       <ul class="cv-list">
-        <li>2026 – Present: Zhejiang University of Science &amp; Technology</li>
+        <li>2026.07 – Present: Lecturer, Zhejiang University of Science &amp; Technology</li>
         <li>2024.07 – 2026.06: Postdoctoral Fellow, School of Physics and Optoelectronic Engineering, Hangzhou Institute for Advanced Study, UCAS</li>
         <li>2017.07 – 2019.08: Optoelectronic Engineer, Shanghai Institute of Technical Physics, CAS</li>
       </ul>
@@ -848,10 +885,12 @@
       }
 
       function switchTab(tabName, updateHash) {
-        const valid = ['home', 'research', 'publications', 'services'];
+        const valid = ['home', 'research', 'publications', 'teaching', 'services'];
         const target = valid.indexOf(tabName) !== -1 ? tabName : 'home';
         navButtons.forEach(function (btn) {
           btn.classList.toggle('active', btn.dataset.tab === target);
+          if (btn.dataset.tab === target) btn.setAttribute('aria-current', 'page');
+          else btn.removeAttribute('aria-current');
         });
         tabPanels.forEach(function (panel) {
           panel.classList.toggle('active', panel.id === 'tab-' + target);
