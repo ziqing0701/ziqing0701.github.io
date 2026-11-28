@@ -532,6 +532,25 @@
     button:focus-visible, a:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 4px; }
     @media (max-width: 520px) { .focus-grid { grid-template-columns: 1fr; } .site-nav { gap: 8px 15px; } .nav-btn { font-size: 16px; } .modal-box { padding: 20px; } }
 
+    .resource-actions { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:16px 0; }
+    .resource-link { display:inline-block; padding:8px 13px; background:#263c60; color:white; text-decoration:none; border-radius:3px; }
+    .resource-link:hover { background:#405f91; }
+    .tool-link { display:inline-block; color:var(--accent-blue); font-size:14px; margin-top:12px; }
+    .digest-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:8px; margin:20px 0; }
+    .digest-stat { background:#f3f6fa; border:1px solid #e2e6ed; padding:12px; }
+    .digest-stat strong { display:block; font-size:24px; color:#263c60; }
+    .digest-stat span { font-size:13px; color:var(--text-muted); }
+    .digest-controls { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; }
+    .digest-controls label { font-size:14px; color:var(--text-muted); }
+    .digest-controls input,.digest-controls select { font:inherit; min-width:0; border:1px solid #c5cbd5; padding:7px 9px; border-radius:3px; max-width:100%; }
+    .digest-controls input { flex:1 1 160px; }
+    .digest-status { color:var(--text-muted); margin:12px 0; font-size:14px; }
+    .digest-entry { padding:16px 0; border-bottom:1px solid #e5e5e5; }
+    .digest-entry h3 { font-size:17px; line-height:1.4; margin:4px 0 6px; }
+    .digest-entry a { color:var(--accent-blue); }
+    .digest-meta,.digest-keywords { color:var(--text-muted); font-size:13px; }
+    .digest-summary { margin:7px 0; font-size:15px; }
+    #digest-more { margin-top:16px; }
     @media (max-width: 780px) {
       .topbar-inner {
         padding: 14px 18px;
@@ -581,6 +600,8 @@
         <button type="button" class="nav-btn" data-tab="research">Research</button>
         <button type="button" class="nav-btn" data-tab="publications">Publications</button>
         <button type="button" class="nav-btn" data-tab="teaching">Teaching</button>
+        <button type="button" class="nav-btn" data-tab="notes">Research Notes</button>
+        <button type="button" class="nav-btn" data-tab="tools">Interactive Tools</button>
         <button type="button" class="nav-btn" data-tab="services">Services</button>
       </nav>
     </div>
@@ -622,12 +643,8 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
           <span>Hangzhou, China</span>
         </li>
+        
         <li class="cv-item">
-          <!-- PDF Icon -->
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm1 7V3.5L19.5 9H15zM8 14h8v1.5H8V14zm0 3h5v1.5H8V17zm0-6h8v1.5H8V11z"/></svg>
-          <a class="cv-link-btn" href="assets/CV_Su_Chen.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
-        </li>
-        <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm0 2.5L19.5 10H14V4.5zM8 13h8v2H8zm0 4h8v2H8z"/></svg>
           <button type="button" class="sidebar-action-btn" id="open-cv-btn">View short CV</button>
         </li>
@@ -797,6 +814,44 @@
         <p>Potential undergraduate research topics include optical simulation, electronics, open scientific datasets, numerical modeling and reproducible data analysis.</p>
       </section>
 
+      <!-- RESEARCH NOTES -->
+      <section id="tab-notes" class="tab-panel">
+        <h1 class="section-title">Research Notes</h1>
+        <p class="section-intro">A Chinese-language reading archive of selected scientific and economic research, organized by week. Notes examine research questions, hypotheses, methods, evidence, limitations, and potential extensions.</p>
+        <p class="resource-actions"><a class="resource-link" href="/paper-digest/">Browse the complete reading archive</a> <a href="https://github.com/ziqing0701/paper-digest" target="_blank" rel="noopener noreferrer">Source repository</a></p>
+        <div class="digest-stats" id="digest-stats" aria-live="polite"></div>
+        <h2 class="subsection-title">Paper index</h2>
+        <div class="digest-controls">
+          <label for="digest-search">Search papers</label>
+          <input type="search" id="digest-search" placeholder="Title, journal, keyword…" />
+          <label for="digest-category">Category</label>
+          <select id="digest-category"><option value="">All fields</option><option value="科研">Science &amp; Engineering</option><option value="金融">Economics &amp; Finance</option></select>
+        </div>
+        <p class="digest-status" id="digest-status" role="status">Loading the archive…</p>
+        <div id="digest-list" class="digest-list"></div>
+        <button type="button" id="digest-more" class="filter-btn" hidden>Show more papers</button>
+        <noscript><p><a href="/paper-digest/">Open the full archive</a></p></noscript>
+      </section>
+
+      <!-- INTERACTIVE TOOLS -->
+      <section id="tab-tools" class="tab-panel">
+        <h1 class="section-title">Interactive Tools</h1>
+        <p class="section-intro">Browser-based experiments for electrical engineering, optical physics and ocean remote sensing. Explore mathematical models by adjusting parameters and inspecting real-time visualizations. The laboratory interface is available in Chinese.</p>
+        <h2 class="subsection-title">Electrical and Electronic Engineering</h2>
+        <div class="focus-grid">
+          <div class="focus-tile"><h3>RC Transient Response</h3><p>Charging and discharging, time constants and voltage–time curves.</p><a class="tool-link" href="tools/#rc">Open interactive lab · RC 暂态响应</a></div>
+          <div class="focus-tile"><h3>Analog Signal &amp; Oscilloscope</h3><p>Amplitude, frequency, phase, offset, peak-to-peak and RMS values.</p><a class="tool-link" href="tools/#sine">Open interactive lab · 正弦波参数</a></div>
+          <div class="focus-tile"><h3>Three-Phase AC Circuits</h3><p>Balanced and unbalanced star loads, neutral displacement and phasors.</p><a class="tool-link" href="tools/#three">Open interactive lab · 三相电路</a></div>
+        </div>
+        <h2 class="subsection-title">Optical Physics and Remote Sensing</h2>
+        <div class="focus-grid">
+          <div class="focus-tile"><h3>Polarization &amp; Stokes Parameters</h3><p>Electric-field components, polarization ellipses and normalized Stokes vectors.</p><a class="tool-link" href="tools/#pol">Open interactive lab · 偏振态</a></div>
+          <div class="focus-tile"><h3>Ocean LiDAR Attenuation</h3><p>Two-way exponential attenuation, relative backscatter and threshold depth.</p><a class="tool-link" href="tools/#lidar">Open interactive lab · LiDAR 衰减</a></div>
+        </div>
+        <p class="section-intro">These interactive tools use idealized models for education and preliminary exploration. Quantitative research requires independent validation and appropriate physical assumptions.</p>
+        <a class="resource-link" href="tools/">Open the complete interactive laboratory</a>
+      </section>
+
       <!-- SERVICES -->
       <section id="tab-services" class="tab-panel">
         <h1 class="section-title">Academic Services &amp; Mentoring</h1>
@@ -885,7 +940,7 @@
       }
 
       function switchTab(tabName, updateHash) {
-        const valid = ['home', 'research', 'publications', 'teaching', 'services'];
+        const valid = ['home', 'research', 'publications', 'teaching', 'notes', 'tools', 'services'];
         const target = valid.indexOf(tabName) !== -1 ? tabName : 'home';
         navButtons.forEach(function (btn) {
           btn.classList.toggle('active', btn.dataset.tab === target);
@@ -990,5 +1045,42 @@
       });
     })();
   </script>
+<script>
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const base=new URL('/paper-digest/',location.origin);
+  let items=[],limit=10;
+  function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+  function reportLink(url){try{const u=new URL(url,base);return u.origin===base.origin&&u.pathname.startsWith(base.pathname+'reports/')?u.href:null;}catch(e){return null;}}
+  function draw(){
+    const q=$('digest-search').value.trim().toLowerCase(),cat=$('digest-category').value;
+    const matches=items.filter(x=>(!cat||x.category===cat)&&[x.title,x.journal,x.category,x.topic,x.summary,...(Array.isArray(x.keywords)?x.keywords:[])].join(' ').toLowerCase().includes(q));
+    $('digest-list').replaceChildren();
+    $('digest-status').textContent='Showing '+Math.min(limit,matches.length)+' of '+matches.length+' matching papers';
+    for(const x of matches.slice(0,limit)){
+      const article=el('article','digest-entry');
+      article.append(el('div','digest-meta',[x.date,x.category==='科研'?'Science & Engineering':x.category==='金融'?'Economics & Finance':x.category,x.journal,x.year].filter(Boolean).join(' · ')),el('h3','',x.title||'Untitled'));
+      if(x.summary)article.append(el('p','digest-summary',x.summary));
+      if(Array.isArray(x.keywords))article.append(el('p','digest-keywords',x.keywords.map(k=>'#'+k).join('  ')));
+      const url=reportLink(x.report_url);
+      if(url){const a=el('a','','Read full notes →');a.href=url;article.append(a)}
+      $('digest-list').append(article);
+    }
+    $('digest-more').hidden=matches.length<=limit;
+  }
+  function init(json){
+    items=(Array.isArray(json)?json:json.items||[]).filter(x=>x&&typeof x==='object').sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+    const stats=[['Papers',items.length],['Weekly reports',new Set(items.map(x=>x.week).filter(Boolean)).size],['Science',items.filter(x=>x.category==='科研').length],['Finance',items.filter(x=>x.category==='金融').length]];
+    $('digest-stats').replaceChildren();
+    for(const [k,v] of stats){const d=el('div','digest-stat');d.append(el('strong','',v),el('span','',k));$('digest-stats').append(d)}
+    draw();
+  }
+  $('digest-search').addEventListener('input',()=>{limit=10;draw()});
+  $('digest-category').addEventListener('change',()=>{limit=10;draw()});
+  $('digest-more').addEventListener('click',()=>{limit+=10;draw()});
+  fetch(new URL('archive.json',base),{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Archive unavailable');return r.json()}).then(init).catch(()=>{$('digest-status').textContent='The index could not be loaded. Browse the complete reading archive above.';});
+})();
+</script>
 </body>
 </html>
